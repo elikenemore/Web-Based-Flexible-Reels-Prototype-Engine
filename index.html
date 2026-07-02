@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reels Prototype Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Reels Prototype Engine</h1>
+  </header>
+
+  <main>
+    <!-- Game view: what a player would see -->
+    <section class="game">
+      <div id="reelArea" class="reel-area"></div>
+      <div class="game-bar">
+        <div class="stat">Credits<strong id="credits">1000</strong></div>
+        <div class="stat">Bet<strong id="bet">10</strong></div>
+        <button id="spinBtn">SPIN</button>
+        <div class="stat">Win<strong id="lastWin">-</strong></div>
+      </div>
+      <div id="banner" class="banner"></div>
+    </section>
+
+    <!-- Designer tools: config, seed, live editing, debug -->
+    <section class="tools">
+      <h2>Designer tools</h2>
+      <div class="tools-bar">
+        <label>
+          Game config
+          <select id="configSelect"></select>
+        </label>
+        <label>
+          Seed
+          <input id="seedInput" type="text" placeholder="random" />
+        </label>
+      </div>
+
+      <details class="editor">
+        <summary>Config editor (edit the live game as JSON)</summary>
+        <p class="editor-note">Edits apply in-memory to the running game. To keep a config, copy it back into <code>configs.js</code>.</p>
+        <textarea id="editorText" spellcheck="false" rows="18"></textarea>
+        <div class="editor-actions">
+          <button id="applyBtn">Apply</button>
+          <button id="resetBtn">Reset to preset</button>
+          <span id="editorError" class="editor-error"></span>
+        </div>
+      </details>
+
+      <div class="debug">
+        <div class="debug-grid">
+          <div>
+            <h3>Spin result</h3>
+            <pre id="debugResult">Spin to see result data.</pre>
+          </div>
+          <div>
+            <h3>Evaluation</h3>
+            <pre id="debugEval">-</pre>
+          </div>
+          <div>
+            <h3>Active config</h3>
+            <pre id="debugConfig">-</pre>
+          </div>
+          <div>
+            <h3>Simulation</h3>
+            <button id="simBtn" class="sim-btn">Run 10,000 spins</button>
+            <pre id="debugSim">Runs the current config headlessly and reports hit rate / RTP.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="configs.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
